@@ -28,24 +28,20 @@ export const RETURNS_POLICY = {
   title: "Returns & Exchanges",
   sections: [
     {
-      heading: "100-Night Sleep Trial",
-      body: "Every Dutch Craft mattress comes with a 100-night sleep trial. If you are not fully satisfied within the first 100 nights of receiving your mattress, contact us for a full refund. We will arrange pickup at no cost to you. The trial begins on your delivery date.",
+      heading: "Return Eligibility",
+      body: "Because every Dutch Craft mattress is handcrafted to order, returns are only accepted for mattresses with a valid warranty defect claim. See our Warranty page for details.",
     },
     {
-      heading: "How to Start a Return",
-      body: "To initiate a return within your trial period, email us at returns@dutchcraft.net with your order number and we will handle the rest. Please allow 5–10 business days for your refund to appear after pickup is completed.",
+      heading: "Damaged on Arrival",
+      body: "If your mattress arrives damaged, document the damage with photos and contact us within 48 hours of delivery at support@dutchcraft.net. We will arrange a replacement at no cost to you.",
+    },
+    {
+      heading: "How to Start a Claim",
+      body: "Email us at returns@dutchcraft.net with your order number, a description of the issue, and photos. Our team will review your claim and follow up with next steps, including pickup and replacement or refund where applicable.",
     },
     {
       heading: "Condition Requirements",
-      body: "Mattresses must be free of stains, damage beyond normal use, and signs of misuse to qualify for return. We strongly recommend using a mattress protector during your trial period — stained or damaged mattresses are not eligible for return.",
-    },
-    {
-      heading: "Exchanges",
-      body: "If you would like to exchange your mattress for a different model during your trial period, contact us and we will arrange an exchange. If the replacement costs more, the difference will be charged. If it costs less, you will be refunded the difference.",
-    },
-    {
-      heading: "After the Trial Period",
-      body: "After the 100-night trial, returns are only accepted for mattresses with a valid warranty defect claim. See our Warranty page for details.",
+      body: "Mattresses must be free of stains and signs of misuse for a defect claim to be approved. We strongly recommend using a mattress protector — stained or damaged mattresses are not eligible.",
     },
   ],
 };

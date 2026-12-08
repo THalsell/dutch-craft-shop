@@ -9,6 +9,8 @@ export type ProductVariant = {
   performance?: string[];
   diagram?: string;
   iconsImage?: string;
+  /** List price per mattress size. When set, the size picker shows only these sizes and online ordering is enabled. */
+  sizePrices?: Record<string, number>;
 };
 
 export type ProductImage = {

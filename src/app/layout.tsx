@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Dutch Craft Mattress",
   },
   description:
-    "Shop handcrafted mattresses built to last. Dutch Craft Mattress delivers quality sleep solutions with free shipping and a 100-night sleep trial.",
+    "Shop handcrafted mattresses built to last. Dutch Craft Mattress delivers quality sleep solutions with free shipping.",
 };
 
 export default function RootLayout({

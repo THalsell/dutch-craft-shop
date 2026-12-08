@@ -8,12 +8,6 @@ export const FAQ_ITEMS: AccordionItem[] = [
       "Most orders ship within 3–5 business days and arrive within 7–14 business days depending on your location. You will receive a tracking number as soon as your order ships. White-glove delivery (setup + old mattress removal) is available in select areas for an additional fee.",
   },
   {
-    id: "what-is-trial-period",
-    question: "Do you offer a sleep trial?",
-    answer:
-      "Yes — every Dutch Craft mattress comes with a 100-night sleep trial. If you are not completely satisfied within the first 100 nights, contact us for a full refund. We will arrange pickup at no cost to you.",
-  },
-  {
     id: "what-mattress-right-for-me",
     question: "Which mattress is right for me?",
     answer:
@@ -53,6 +47,6 @@ export const FAQ_ITEMS: AccordionItem[] = [
     id: "returns",
     question: "What is your return policy?",
     answer:
-      "If you are within your 100-night sleep trial, you can return your mattress for a full refund — no questions asked. After the trial period, returns are accepted for defective merchandise only and must be processed through our warranty claim system. See our full Returns page for details.",
+      "Returns are accepted for defective merchandise only and must be processed through our warranty claim system. If your mattress arrives damaged, contact us within 48 hours of delivery and we will send a replacement. See our full Returns page for details.",
   },
 ];

@@ -694,6 +694,121 @@ export const MOCK_PRODUCTS: Product[] = [
     tags: ["nightfall", "nightfall-standard", "hybrid", "removable-cover"],
   },
 
+  {
+    id: "prod-wellington-copper",
+    handle: "wellington-copper",
+    name: "Wellington Copper",
+    collectionHandle: "nightfall",
+    collectionName: "Nightfall",
+    shortDescription:
+      "The mattress from your mountain getaway, now available for your home. Copper-infused memory foam over an 8\" Quantum Edge pocket coil unit, in five feels and ready to ship.",
+    description:
+      "You may already know this mattress from a mountain cabin or vacation rental. Guests kept checking the label and asking where to buy one, so we're now offering it online, shipped straight to your door. The Wellington Copper pairs copper-infused memory foam with Dutch Craft's 8\" Quantum Edge 1057 pocket coil unit for responsive, edge-to-edge support. Each model is finished with a Leonardo quilted panel, gel-infused quilting foam, and a black channel-stitched border, and pairs with a matching Power Stack foundation. Choose from five feels — Firm, Luxury Firm, and Plush tight tops, or a Pillow Top and Ultra Pillow Top with a 6\" Euro gusset. 12-Year Warranty.",
+    price: 1099,
+    priceRange: { min: 1099, max: 2299 },
+    images: [],
+    cardImage: "/products/wellington-copper/wellington-bedroom.webp",
+    mattressImage: "/products/wellington-copper/wellington-transparent.webp",
+    variants: [
+      {
+        id: "wellington-copper-firm",
+        title: "Firm",
+        price: 1099,
+        available: true,
+        sizePrices: { Twin: 1099, Full: 1399, Queen: 1499, King: 1799 },
+        construction:
+          "4-star quilted Leonardo panel with 1\" and 1/2\" layers of quilting foam. Build-up: 1\" copper memory foam, 1.5\" high density foam, 8\" Quantum Edge pocket coil unit, 1.5\" high density foam base.",
+        performance: [
+          "Firm, supportive feel",
+          "Copper-infused memory foam comfort layer",
+          "8\" Quantum Edge pocket coils for edge-to-edge support",
+          "Gel-infused quilting foam",
+        ],
+      },
+      {
+        id: "wellington-copper-luxury-firm",
+        title: "Luxury Firm",
+        price: 1099,
+        available: true,
+        sizePrices: { Twin: 1099, Full: 1399, Queen: 1499, King: 1799 },
+        construction:
+          "Diamond quilted Leonardo panel with 1\" and 1/2\" layers of quilting foam. Build-up: 1\" copper memory foam, 2\" high density foam, 8\" Quantum Edge pocket coil unit, 1.5\" high density foam base.",
+        performance: [
+          "Medium-firm feel — between Firm and Plush",
+          "Copper-infused memory foam comfort layer",
+          "8\" Quantum Edge pocket coils for edge-to-edge support",
+          "Gel-infused quilting foam",
+        ],
+      },
+      {
+        id: "wellington-copper-plush",
+        title: "Plush",
+        price: 1099,
+        available: true,
+        sizePrices: { Twin: 1099, Full: 1399, Queen: 1499, King: 1799 },
+        construction:
+          "Diamond quilted Leonardo panel with 1\" and 1/2\" layers of quilting foam. Build-up: 1\" copper memory foam, 1.75\" high density foam, 8\" Quantum Edge pocket coil unit, 1.5\" high density foam base.",
+        performance: [
+          "Soft, cushioned feel",
+          "Copper-infused memory foam comfort layer",
+          "8\" Quantum Edge pocket coils for edge-to-edge support",
+          "Gel-infused quilting foam",
+        ],
+      },
+      {
+        id: "wellington-copper-pillow-top",
+        title: "Pillow Top",
+        price: 1099,
+        available: true,
+        sizePrices: { Twin: 1099, Full: 1599, Queen: 1599, King: 1999 },
+        construction:
+          "Diamond quilted Leonardo panel with 1\" and 1/2\" layers of quilting foam. 6\" Euro pillow top with 1\" copper memory foam and 1.75\" high density foam. Build-up: 5/8\" high density foam, 8\" Quantum Edge pocket coil unit, 1.5\" high density foam base.",
+        performance: [
+          "6\" Euro pillow top for added cushioning",
+          "Copper-infused memory foam in the pillow top",
+          "8\" Quantum Edge pocket coils for edge-to-edge support",
+          "Gel-infused quilting foam",
+        ],
+      },
+      {
+        id: "wellington-copper-ultra-pillow-top",
+        title: "Ultra Pillow Top",
+        price: 1199,
+        available: true,
+        sizePrices: { Twin: 1199, Full: 1699, Queen: 1799, King: 2299 },
+        construction:
+          "Diamond quilted Leonardo panel with 1\" and 1/2\" layers of quilting foam. 6\" Euro pillow top with 2\" copper memory foam and 1.75\" high density foam. Build-up: 5/8\" high density foam, 8\" Quantum Edge pocket coil unit, 1.5\" high density foam base.",
+        performance: [
+          "Our plushest Wellington — 2\" of copper memory foam in a 6\" Euro pillow top",
+          "Deep pressure relief",
+          "8\" Quantum Edge pocket coils for edge-to-edge support",
+          "Gel-infused quilting foam",
+        ],
+      },
+    ],
+    features: [
+      "Copper memory foam",
+      "8\" Quantum Edge pocket coil unit",
+      "Gel-infused quilting foam",
+      "High density foam layers",
+    ],
+    construction:
+      "Copper memory foam and High density foam layers over an 8\" Quantum Edge pocket coil unit.",
+    specs: {
+      "Comfort Levels": "Firm, Luxury Firm, Plush, Pillow Top, Ultra Pillow Top",
+      "Coil Unit": "8\" Quantum Edge 1057 pocket coil",
+      "Comfort Layer": "Copper-infused memory foam",
+      "Quilting": "Gel-infused quilting foam, Leonardo panel",
+      Border: "Black channel border",
+      Foundation: "Matching Power Stack foundation with 4 handles (not included in mattress price)",
+      Sizes: "Twin, Full, Queen, King",
+      Warranty: "12-Year Warranty",
+    },
+    badge: "Ready to Ship",
+    badgeVariant: "green",
+    tags: ["nightfall", "nightfall-standard", "ready-to-ship"],
+  },
+
   // ─── Nightfall — Two-Sided Flippable ──────────────────────────────────────
 
   {

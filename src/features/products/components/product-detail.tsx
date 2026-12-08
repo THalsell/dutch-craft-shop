@@ -6,6 +6,7 @@ import Link from "next/link";
 import { formatPrice } from "@/lib/utils/format-price";
 import { cn } from "@/lib/utils/cn";
 import { Badge } from "@/components/ui/badge";
+import { useCart } from "@/hooks/use-cart";
 import type { Product } from "@/types/product";
 
 // ── Accordion panel ────────────────────────────────────────────────────────
@@ -49,7 +50,32 @@ export function ProductDetail({ product }: ProductDetailProps) {
   const [selectedSize, setSelectedSize] = useState("Queen");
   const [quantity, setQuantity] = useState(1);
 
+  const [justAdded, setJustAdded] = useState(false);
+  const { addItem } = useCart();
+
   const selectedVariant = product.variants[selectedVariantIdx];
+  const sizePrices = selectedVariant.sizePrices;
+  const sizeOptions = sizePrices
+    ? Object.keys(sizePrices)
+    : ["Twin", "Twin XL", "Full", "Full XL", "Queen", "King", "Cal King"];
+  const activeSize = sizeOptions.includes(selectedSize) ? selectedSize : sizeOptions[0];
+  const sizePrice = sizePrices?.[activeSize];
+  const canOrder = sizePrice !== undefined && selectedVariant.available;
+
+  function handleAddToCart() {
+    if (sizePrice === undefined) return;
+    addItem({
+      productId: product.id,
+      variantId: `${selectedVariant.id}-${activeSize.toLowerCase().replace(/\s+/g, "-")}`,
+      handle: product.handle,
+      name: product.name,
+      variantTitle: `${selectedVariant.title} / ${activeSize}`,
+      price: sizePrice,
+      image: product.cardImage ? { src: product.cardImage, alt: product.name } : undefined,
+      quantity,
+    });
+    setJustAdded(true);
+  }
 
   const galleryImages = useMemo(() => {
     const imgs: { src: string; alt: string }[] = [];
@@ -63,6 +89,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
   function handleVariantChange(idx: number) {
     setSelectedVariantIdx(idx);
     setSelectedImageIdx(0);
+    setJustAdded(false);
   }
 
   const safeIdx = selectedImageIdx < galleryImages.length ? selectedImageIdx : 0;
@@ -161,9 +188,15 @@ export function ProductDetail({ product }: ProductDetailProps) {
           </div>
 
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted">Starting From</p>
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted">
+              {sizePrice !== undefined ? `${selectedVariant.title} · ${activeSize}` : "Starting From"}
+            </p>
             <p className="font-display text-3xl font-semibold text-charcoal mt-0.5">
-              {lowestPrice > 0 ? formatPrice(lowestPrice) : "Call for pricing"}
+              {sizePrice !== undefined
+                ? formatPrice(sizePrice)
+                : lowestPrice > 0
+                  ? formatPrice(lowestPrice)
+                  : "Call for pricing"}
             </p>
           </div>
 
@@ -226,17 +259,19 @@ export function ProductDetail({ product }: ProductDetailProps) {
           <div>
             <label className="block text-sm font-semibold text-charcoal mb-2">Size</label>
             <select
-              value={selectedSize}
-              onChange={(e) => setSelectedSize(e.target.value)}
+              value={activeSize}
+              onChange={(e) => {
+                setSelectedSize(e.target.value);
+                setJustAdded(false);
+              }}
               className="w-full border border-border rounded px-3 py-2.5 text-sm text-charcoal bg-white"
             >
-              <option>Twin</option>
-              <option>Twin XL</option>
-              <option>Full</option>
-              <option>Full XL</option>
-              <option>Queen</option>
-              <option>King</option>
-              <option>Cal King</option>
+              {sizeOptions.map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                  {sizePrices?.[size] !== undefined ? ` — ${formatPrice(sizePrices[size])}` : ""}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -267,16 +302,26 @@ export function ProductDetail({ product }: ProductDetailProps) {
           </div>
 
           <button
-            disabled
-            className="w-full bg-navy text-white font-semibold py-4 px-6 rounded text-base disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={handleAddToCart}
+            disabled={!canOrder}
+            className="w-full bg-navy text-white font-semibold py-4 px-6 rounded text-base hover:bg-navy-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Add To Cart
           </button>
 
-          <p className="text-xs text-center text-muted">
-            Online ordering coming soon — visit us in store or{" "}
-            <Link href="/contact" className="underline hover:text-navy">contact us</Link> to order.
-          </p>
+          {canOrder ? (
+            justAdded && (
+              <p className="text-sm text-center text-green" role="status">
+                Added to cart —{" "}
+                <Link href="/cart" className="underline font-semibold">View cart</Link>
+              </p>
+            )
+          ) : (
+            <p className="text-xs text-center text-muted">
+              Online ordering coming soon — visit us in store or{" "}
+              <Link href="/contact" className="underline hover:text-navy">contact us</Link> to order.
+            </p>
+          )}
         </div>
       </div>
 
