@@ -16,6 +16,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  icons: {
+    icon: "/dutch-craft-icon.png",
+  },
   title: {
     default: "Dutch Craft Mattress | Shop Handcrafted Mattresses",
     template: "%s | Dutch Craft Mattress",
