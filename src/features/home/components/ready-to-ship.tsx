@@ -95,9 +95,6 @@ export function ReadyToShip() {
             >
               Shop Wellington Copper
             </Link>
-            <a href="tel:+19312434425" className="text-sm font-medium underline-offset-4 hover:underline">
-              Or call 931-243-4425
-            </a>
           </div>
         </Container>
       </div>
