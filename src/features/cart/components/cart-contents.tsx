@@ -2,11 +2,38 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { useCart } from "@/hooks/use-cart";
 import { formatPrice } from "@/lib/utils/format-price";
 
 export function CartContents() {
   const { items, subtotal, updateQuantity, removeItem } = useCart();
+  const [checkingOut, setCheckingOut] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleCheckout() {
+    setCheckingOut(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((i) => ({
+            handle: i.handle,
+            variantTitle: i.variantTitle,
+            quantity: i.quantity,
+          })),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.checkoutUrl) throw new Error(data.error ?? "Could not start checkout.");
+      window.location.href = data.checkoutUrl;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start checkout.");
+      setCheckingOut(false);
+    }
+  }
 
   if (items.length === 0) {
     return (
@@ -74,12 +101,19 @@ export function CartContents() {
           <span>{formatPrice(subtotal)}</span>
         </div>
         <p className="mt-2 text-sm text-slate">Free shipping on all orders.</p>
-        <Link
-          href="/checkout"
-          className="mt-6 flex items-center justify-center h-12 bg-charcoal text-white text-sm font-semibold tracking-wide"
+        <button
+          type="button"
+          onClick={handleCheckout}
+          disabled={checkingOut}
+          className="mt-6 flex w-full items-center justify-center h-12 bg-charcoal text-white text-sm font-semibold tracking-wide disabled:opacity-60"
         >
-          Checkout
-        </Link>
+          {checkingOut ? "Redirecting…" : "Checkout"}
+        </button>
+        {error && (
+          <p className="mt-3 text-sm text-red-700" role="alert">
+            {error}
+          </p>
+        )}
       </aside>
     </div>
   );
