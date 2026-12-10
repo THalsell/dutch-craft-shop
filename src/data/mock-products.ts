@@ -36,8 +36,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 899,
     priceRange: { min: 899, max: 899 },
     images: [],
-    cardImage: "/collections/comfort/comfort-winfield.png",
-    mattressImage: "/collections/comfort/winfield.png",
     iconsImage: "/collections/comfort/winfield-icons.png",
     variants: variants("winfield", ["Luxury Firm", "Firm"], 899),
     features: [
@@ -71,8 +69,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 999,
     priceRange: { min: 999, max: 999 },
     images: [],
-    cardImage: "/collections/comfort/comfort-crestview.png",
-    mattressImage: "/collections/comfort/crestview.png",
     iconsImage: "/collections/comfort/winfield-icons.png",
     variants: variants("crestview", ["Pillow Top"], 999),
     features: [
@@ -108,8 +104,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1099,
     priceRange: { min: 1099, max: 1099 },
     images: [],
-    cardImage: "/collections/comfort-response/comfort-response-kinsley.png",
-    mattressImage: "/collections/comfort-response/kinsley.png",
     iconsImage: "/collections/comfort-response/comfort-response-icon.png",
     variants: variants("kinsley", ["Plush", "Firm"], 1099),
     features: [
@@ -141,8 +135,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1199,
     priceRange: { min: 1199, max: 1349 },
     images: [],
-    cardImage: "/collections/comfort-response/comfort-response-olivia.png",
-    mattressImage: "/collections/comfort-response/olivia.png",
     iconsImage: "/collections/comfort-response/olivia-icon.png",
     variants: variants("olivia", ["Firm", "Plush", "Pillow Top"], 1199),
     features: [
@@ -174,8 +166,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1299,
     priceRange: { min: 1299, max: 1299 },
     images: [],
-    cardImage: "/collections/comfort-response/comfort-response-alaina.png",
-    mattressImage: "/collections/comfort-response/alaina.png",
     iconsImage: "/collections/comfort-response/alaina-icon.png",
     variants: variants("alaina", ["Hybrid"], 1299),
     features: [
@@ -207,8 +197,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1399,
     priceRange: { min: 1399, max: 1399 },
     images: [],
-    cardImage: "/collections/comfort-response/comfort-response-sophia.png",
-    mattressImage: "/collections/comfort-response/sophia.png",
     iconsImage: "/collections/comfort-response/comfort-response-icon.png",
     variants: variants("sophia", ["Pillow Top"], 1399),
     features: [
@@ -240,8 +228,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1449,
     priceRange: { min: 1449, max: 1449 },
     images: [],
-    cardImage: "/collections/comfort-response/comfort-response-julianna.png",
-    mattressImage: "/collections/comfort-response/julianna.png",
     iconsImage: "/collections/comfort-response/alaina-icon.png",
     variants: variants("julianna", ["Hybrid"], 1449),
     features: [
@@ -273,8 +259,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1599,
     priceRange: { min: 1599, max: 1599 },
     images: [],
-    cardImage: "/collections/comfort-response/comfort-response-makayla.png",
-    mattressImage: "/collections/comfort-response/makayla.png",
     iconsImage: "/collections/comfort-response/comfort-response-icon.png",
     variants: variants("makayla", ["Pillow Top"], 1599),
     features: [
@@ -372,8 +356,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1099,
     priceRange: { min: 1099, max: 1249 },
     images: [],
-    cardImage: "/collections/nightfall/grace.png",
-    mattressImage: "/collections/nightfall/grace-mattress.png",
     iconsImage: "/collections/nightfall/grace-icons.png",
     variants: variants("grace", ["Pillow Top", "Firm", "Plush"], 1099, {
       "Pillow Top": "/collections/nightfall/grace-pt-diagram.png",
@@ -410,8 +392,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1199,
     priceRange: { min: 1199, max: 1349 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-hope.png",
-    mattressImage: "/collections/nightfall/hope.png",
     iconsImage: "/collections/nightfall/grace-icons.png",
     variants: variants("hope", ["Pillow Top", "Firm", "Plush"], 1199, {
       "Pillow Top": "/collections/nightfall/hope-pt-diagram.png",
@@ -448,8 +428,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1299,
     priceRange: { min: 1299, max: 1299 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-zion.png",
-    mattressImage: "/collections/nightfall/zion.png",
     iconsImage: "/collections/nightfall/zion-icons.png",
     variants: variants("zion", ["Firm", "Plush"], 1299, {
       "Firm": "/collections/nightfall/zion-firm-diagram.png",
@@ -485,8 +463,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1399,
     priceRange: { min: 1399, max: 1399 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-solace.png",
-    mattressImage: "/collections/nightfall/solace.png",
     iconsImage: "/collections/nightfall/zion-icons.png",
     variants: variants("solace", ["Plush", "Firm"], 1399, {
       "Plush": "/collections/nightfall/solace-plush-diagram.png",
@@ -522,8 +498,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1499,
     priceRange: { min: 1499, max: 1499 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-essence.png",
-    mattressImage: "/collections/nightfall/essence.png",
     iconsImage: "/collections/nightfall/essence-icons.png",
     variants: variants("essence", ["Plush", "Firm"], 1499, {
       "Plush": "/collections/nightfall/essence-plush-diagram.png",
@@ -559,8 +533,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1599,
     priceRange: { min: 1599, max: 1749 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-serenity.png",
-    mattressImage: "/collections/nightfall/serenity.png",
     iconsImage: "/collections/nightfall/serenity-icons.png",
     variants: variants("serenity", ["Pillow Top", "Firm", "Plush"], 1599, {
       "Pillow Top": "/collections/nightfall/serenity-pt-diagram.png",
@@ -599,8 +571,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1699,
     priceRange: { min: 1699, max: 1699 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-ascend.png",
-    mattressImage: "/collections/nightfall/ascend.png",
     iconsImage: "/collections/nightfall/essence-icons.png",
     variants: variants("ascend", ["Pillow Top"], 1699, {
       "Pillow Top": "/collections/nightfall/ascend-pt-diagram.png",
@@ -635,8 +605,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1399,
     priceRange: { min: 1399, max: 1399 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-peace.png",
-    mattressImage: "/collections/nightfall/peace.png",
     iconsImage: "/collections/nightfall/zion-icons.png",
     variants: variants("peace", ["Hybrid"], 1399, {
       "Hybrid": "/collections/nightfall/peace-hybrid-diagram.png",
@@ -671,8 +639,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1399,
     priceRange: { min: 1399, max: 1399 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-patience.png",
-    mattressImage: "/collections/nightfall/patience.png",
     iconsImage: "/collections/nightfall/zion-icons.png",
     variants: variants("patience", ["Hybrid"], 1399, {
       "Hybrid": "/collections/nightfall/patience-hybrid-diagram.png",
@@ -822,8 +788,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1599,
     priceRange: { min: 1599, max: 1749 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-bliss.png",
-    mattressImage: "/collections/nightfall/bliss.png",
     iconsImage: "/collections/nightfall/cambridge-icons.png",
     variants: variants("bliss", ["Pillow Top", "Firm", "Plush"], 1599, {
       "Pillow Top": "/collections/nightfall/bliss-pt-diagram.png",
@@ -860,8 +824,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1699,
     priceRange: { min: 1699, max: 1849 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-cambridge.png",
-    mattressImage: "/collections/nightfall/cambridge.png",
     iconsImage: "/collections/nightfall/cambridge-icons.png",
     variants: variants("cambridge", ["Pillow Top", "Firm", "Plush"], 1699, {
       "Pillow Top": "/collections/nightfall/cambridge-tp-diagram.png",
@@ -899,8 +861,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1499,
     priceRange: { min: 1499, max: 1649 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-allure.png",
-    mattressImage: "/collections/nightfall/allure.png",
     iconsImage: "/collections/nightfall/allure-icons.png",
     variants: variants("allure", ["Pillow Top", "Firm", "Plush"], 1499, {
       "Pillow Top": "/collections/nightfall/allure-pt-diagram.png",
@@ -940,8 +900,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1999,
     priceRange: { min: 1999, max: 1999 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-resurgence-regena-firm.png",
-    mattressImage: "/collections/nightfall/regena-firm.png",
     iconsImage: "/collections/nightfall/regena-firm-icons.png",
     variants: variants("regena-firm", ["Firm"], 1999, {
       "Firm": "/collections/nightfall/regena-firm-diagram.png",
@@ -978,8 +936,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1999,
     priceRange: { min: 1999, max: 1999 },
     images: [],
-    cardImage: "/collections/nightfall/nightfall-resurgence-regena-plush.png",
-    mattressImage: "/collections/nightfall/regena-plush.png",
     iconsImage: "/collections/nightfall/regena-firm-icons.png",
     variants: variants("regena-plush", ["Plush"], 1999, {
       "Plush": "/collections/nightfall/regena-plush-diagram.png",
@@ -1018,8 +974,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 799,
     priceRange: { min: 799, max: 799 },
     images: [],
-    cardImage: "/collections/posture-perfect-gel/posture-perfect-gel-silverthorne.png",
-    mattressImage: "/collections/posture-perfect-gel/silverthorne.png",
     iconsImage: "/collections/posture-perfect-gel/aurora-icon.png",
     variants: variants("silverthorne", ["Plush", "Firm"], 799),
     features: [
@@ -1052,8 +1006,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 899,
     priceRange: { min: 899, max: 899 },
     images: [],
-    cardImage: "/collections/posture-perfect-gel/posture-perfect-gel-aurora.png",
-    mattressImage: "/collections/posture-perfect-gel/aurora.png",
     iconsImage: "/collections/posture-perfect-gel/aurora-icon.png",
     variants: variants("aurora", ["Plush", "Firm"], 899),
     features: [
@@ -1086,8 +1038,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 999,
     priceRange: { min: 999, max: 999 },
     images: [],
-    cardImage: "/collections/posture-perfect-gel/posture-perfect-gel-glenwood-springs.png",
-    mattressImage: "/collections/posture-perfect-gel/glenwood-springs.png",
     iconsImage: "/collections/posture-perfect-gel/estes-park-icon.png",
     variants: variants("glenwood-springs", ["Plush"], 999),
     features: [
@@ -1121,8 +1071,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1099,
     priceRange: { min: 1099, max: 1099 },
     images: [],
-    cardImage: "/collections/posture-perfect-gel/posture-perfect-gel-estes-park.png",
-    mattressImage: "/collections/posture-perfect-gel/estes-park.png",
     iconsImage: "/collections/posture-perfect-gel/estes-park-icon.png",
     variants: variants("estes-park", ["Plush"], 1099),
     features: [
@@ -1397,8 +1345,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1699,
     priceRange: { min: 1699, max: 1849 },
     images: [],
-    cardImage: "/collections/legacy-elite-hd/endurance.png",
-    mattressImage: "/collections/legacy-elite-hd/endurance-firm.png",
     iconsImage: "/collections/legacy-elite-hd/harmony-hybrid-plush-icon.png",
     variants: [
       {
@@ -1458,8 +1404,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 2099,
     priceRange: { min: 2099, max: 2099 },
     images: [],
-    cardImage: "/collections/legacy-elite-hd/courage.png",
-    mattressImage: "/collections/legacy-elite-hd/courage-pt.png",
     iconsImage: "/collections/legacy-elite-hd/courage-icons.png",
     variants: variants("courage", ["Pillow Top"], 2099, {
       "Pillow Top": "/collections/legacy-elite-hd/courage-pt-diagram.png",
@@ -1495,8 +1439,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 2299,
     priceRange: { min: 2299, max: 2299 },
     images: [],
-    cardImage: "/collections/legacy-elite-hd/courage.png",
-    mattressImage: "/collections/legacy-elite-hd/courage-pt.png",
     iconsImage: "/collections/legacy-elite-hd/harmony-hybrid-plush-icon.png",
     variants: variants("paramount", ["Pillow Top"], 2299, {
       "Pillow Top": "/collections/legacy-elite-hd/paramount-pt-diagram.png",
@@ -1532,8 +1474,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1999,
     priceRange: { min: 1999, max: 1999 },
     images: [],
-    cardImage: "/collections/legacy-elite-hd/courage.png",
-    mattressImage: "/collections/legacy-elite-hd/courage-pt.png",
     iconsImage: "/collections/legacy-elite-hd/harmony-hybrid-plush-icon.png",
     variants: variants("harmony-hybrid", ["Luxury Firm", "Plush"], 1999, {
       "Luxury Firm": "/collections/legacy-elite-hd/harmony-firm-diagram.png",

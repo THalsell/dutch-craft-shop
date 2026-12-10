@@ -2,6 +2,8 @@
 
 Everything needed to set up the Dutch Craft catalog in Shopify. The website reads products, prices, sizes, availability, collections and product photos from Shopify, and takes specs and diagrams from its own code.
 
+> **Import completed.** The product photos now live in Shopify and have been removed from the website, so the photo URLs below and in products.csv no longer work. Do not re-run the import.
+
 ## Rules that matter
 
 1. **Wellington Copper is already in Shopify.** Do not recreate or overwrite it. It is the only product customers can buy.
