@@ -7,8 +7,8 @@ import { getAllCollections } from "@/features/collections/utils";
 
 export const metadata = { title: "Collections" };
 
-export default function CollectionsPage() {
-  const collections = getAllCollections();
+export default async function CollectionsPage() {
+  const collections = await getAllCollections();
 
   return (
     <>

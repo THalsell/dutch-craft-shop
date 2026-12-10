@@ -1,8 +1,14 @@
 import { SHOPIFY_API_VERSION, SHOPIFY_DOMAIN, SHOPIFY_TOKEN } from "./config";
 
+type FetchOptions = {
+  /** Seconds to cache the response. Omit for no caching (checkout). */
+  revalidate?: number;
+};
+
 export async function shopifyFetch<T>(
   query: string,
-  variables?: Record<string, unknown>
+  variables?: Record<string, unknown>,
+  options: FetchOptions = {}
 ): Promise<T> {
   if (!SHOPIFY_DOMAIN || !SHOPIFY_TOKEN) {
     throw new Error("Shopify environment variables are not set.");
@@ -17,7 +23,9 @@ export async function shopifyFetch<T>(
         "X-Shopify-Storefront-Access-Token": SHOPIFY_TOKEN,
       },
       body: JSON.stringify({ query, variables }),
-      cache: "no-store",
+      ...(options.revalidate !== undefined
+        ? { next: { revalidate: options.revalidate } }
+        : { cache: "no-store" as const }),
     }
   );
 

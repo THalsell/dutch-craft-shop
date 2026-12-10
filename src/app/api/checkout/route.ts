@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { shopifyFetch } from "@/lib/shopify/fetcher";
 import { PRODUCT_VARIANTS_QUERY } from "@/lib/shopify/queries";
 import { CART_CREATE_MUTATION } from "@/lib/shopify/mutations";
+import { isOrderable } from "@/lib/constants/orderable";
 
 type IncomingItem = { handle: string; variantTitle: string; quantity: number };
 
@@ -23,6 +24,14 @@ export async function POST(request: NextRequest) {
 
   if (!Array.isArray(items) || items.length === 0) {
     return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
+  }
+
+  // Only products opened for online sale can be bought, whatever is in Shopify.
+  if (items.some((i) => !isOrderable(i?.handle))) {
+    return NextResponse.json(
+      { error: "One or more items in your cart are not available for online ordering." },
+      { status: 403 }
+    );
   }
 
   try {

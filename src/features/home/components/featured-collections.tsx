@@ -3,8 +3,8 @@ import { Container } from "@/components/layout/container";
 import { CollectionCard } from "@/features/collections/components/collection-card";
 import { getAllCollections } from "@/features/collections/utils";
 
-export function FeaturedCollections() {
-  const collections = getAllCollections();
+export async function FeaturedCollections() {
+  const collections = await getAllCollections();
 
   return (
     <section className="py-20">

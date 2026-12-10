@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/utils/format-price";
 import { cn } from "@/lib/utils/cn";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/hooks/use-cart";
+import { isOrderable } from "@/lib/constants/orderable";
 import type { Product } from "@/types/product";
 
 // ── Accordion panel ────────────────────────────────────────────────────────
@@ -22,7 +23,7 @@ function Panel({ label, children }: { label: string; children: ReactNode }) {
         <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-charcoal">
           {label}
         </h3>
-        <span className="flex-shrink-0 w-5 h-5 flex items-center justify-center text-charcoal">
+        <span className="shrink-0 w-5 h-5 flex items-center justify-center text-charcoal">
           {open ? (
             <svg fill="none" viewBox="0 0 10 2" className="w-3 h-3" aria-hidden="true">
               <path fillRule="evenodd" clipRule="evenodd" d="M.5 1C.5.7.7.5 1 .5h8a.5.5 0 110 1H1A.5.5 0 01.5 1z" fill="currentColor" />
@@ -60,7 +61,8 @@ export function ProductDetail({ product }: ProductDetailProps) {
     : ["Twin", "Twin XL", "Full", "Full XL", "Queen", "King", "Cal King"];
   const activeSize = sizeOptions.includes(selectedSize) ? selectedSize : sizeOptions[0];
   const sizePrice = sizePrices?.[activeSize];
-  const canOrder = sizePrice !== undefined && selectedVariant.available;
+  const canOrder =
+    isOrderable(product.handle) && sizePrice !== undefined && selectedVariant.available;
 
   function handleAddToCart() {
     if (sizePrice === undefined) return;
@@ -146,7 +148,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                   key={i}
                   onClick={() => setSelectedImageIdx(i)}
                   className={cn(
-                    "flex-shrink-0 w-[72px] h-[58px] rounded border-2 overflow-hidden bg-fog transition-colors",
+                    "shrink-0 w-18 h-14.5 rounded border-2 overflow-hidden bg-fog transition-colors",
                     safeIdx === i ? "border-navy" : "border-transparent hover:border-border"
                   )}
                 >
@@ -230,7 +232,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
           <ul className="space-y-2">
             {performance.map((f, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-slate">
-                <svg className="w-4 h-4 text-green flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="w-4 h-4 text-green shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0Z" clipRule="evenodd" />
                 </svg>
                 {f}

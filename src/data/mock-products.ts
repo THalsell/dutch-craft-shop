@@ -707,8 +707,6 @@ export const MOCK_PRODUCTS: Product[] = [
     price: 1099,
     priceRange: { min: 1099, max: 2299 },
     images: [],
-    cardImage: "/products/wellington-copper/wellington-bedroom.webp",
-    mattressImage: "/products/wellington-copper/wellington-transparent.webp",
     variants: [
       {
         id: "wellington-copper-firm",

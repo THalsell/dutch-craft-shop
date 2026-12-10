@@ -5,30 +5,29 @@ import { Footer } from "@/components/layout/footer";
 import { Container } from "@/components/layout/container";
 import { CollectionHero } from "@/features/collections/components/collection-hero";
 import { CollectionGrid } from "@/features/collections/components/collection-grid";
-import { getCollectionByHandle } from "@/features/collections/utils";
+import { getAllCollections, getCollectionByHandle } from "@/features/collections/utils";
 import { getProductsByCollection } from "@/features/products/queries";
-import { MOCK_COLLECTIONS } from "@/data/mock-collections";
 
 type Props = { params: Promise<{ handle: string }> };
 
 export async function generateStaticParams() {
-  return MOCK_COLLECTIONS.map((c) => ({ handle: c.handle }));
+  return (await getAllCollections()).map((c) => ({ handle: c.handle }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { handle } = await params;
-  const collection = getCollectionByHandle(handle);
+  const collection = await getCollectionByHandle(handle);
   if (!collection) return { title: "Collection Not Found" };
   return { title: collection.name };
 }
 
 export default async function CollectionPage({ params }: Props) {
   const { handle } = await params;
-  const collection = getCollectionByHandle(handle);
+  const collection = await getCollectionByHandle(handle);
 
   if (!collection) notFound();
 
-  const products = getProductsByCollection(handle);
+  const products = await getProductsByCollection(handle);
 
   // For Nightfall, organize by sub-collection
   const nightfallGroups =

@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/features/products/components/product-card";
 import { getFeaturedProducts } from "@/features/products/queries";
 
-export function FeaturedProducts() {
-  const products = getFeaturedProducts(4);
+export async function FeaturedProducts() {
+  const products = await getFeaturedProducts(4);
 
   return (
     <section className="py-20">
