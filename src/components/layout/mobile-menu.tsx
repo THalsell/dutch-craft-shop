@@ -17,6 +17,17 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
+  // The menu is hidden from md up, so close it there to release the scroll lock.
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeIfDesktop = () => {
+      if (desktop.matches) onClose();
+    };
+    desktop.addEventListener("change", closeIfDesktop);
+    return () => desktop.removeEventListener("change", closeIfDesktop);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
