@@ -12,6 +12,7 @@ export type CartItem = {
 export type CartState = {
   items: CartItem[];
   isOpen: boolean;
+  hydrated: boolean;
 };
 
 export type CartAction =

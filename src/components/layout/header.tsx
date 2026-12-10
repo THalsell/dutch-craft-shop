@@ -6,9 +6,11 @@ import { useState } from "react";
 import { Container } from "./container";
 import { MobileMenu } from "./mobile-menu";
 import { NAV_ITEMS } from "@/lib/constants/navigation";
+import { useCart } from "@/hooks/use-cart";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { itemCount } = useCart();
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-border shadow-sm">
@@ -43,7 +45,7 @@ export function Header() {
 {/* Cart */}
           <Link
             href="/cart"
-            aria-label="Cart"
+            aria-label={itemCount > 0 ? `Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}` : "Cart"}
             className="p-2 text-slate hover:text-navy transition-colors relative"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={1.75} viewBox="0 0 24 24">
@@ -51,6 +53,11 @@ export function Header() {
               <line x1="3" y1="6" x2="21" y2="6" strokeWidth={1.75} />
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 10a4 4 0 0 1-8 0" />
             </svg>
+            {itemCount > 0 && (
+              <span className="absolute top-0 right-0 min-w-4 h-4 px-1 rounded-full bg-navy text-white text-[10px] font-semibold leading-4 text-center">
+                {itemCount}
+              </span>
+            )}
           </Link>
 
           {/* Mobile Menu Toggle */}

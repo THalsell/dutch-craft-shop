@@ -6,12 +6,13 @@ import type { CartItem, CartState, CartAction } from "@/types/cart";
 export const initialState: CartState = {
   items: [],
   isOpen: false,
+  hydrated: false,
 };
 
 export function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case "HYDRATE":
-      return { ...state, items: action.payload };
+      return { ...state, items: action.payload, hydrated: true };
 
     case "ADD_ITEM": {
       const existing = state.items.find((i) => i.variantId === action.payload.variantId);
