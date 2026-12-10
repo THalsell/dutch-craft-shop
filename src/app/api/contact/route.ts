@@ -1,33 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import { escapeHtml, sendFormEmail } from "@/lib/email";
+
+function field(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 export async function POST(request: NextRequest) {
-  const resend = new Resend(process.env.RESEND_API_KEY);
-  const body = await request.json();
-  const { name, email, message } = body;
+  const body = await request.json().catch(() => null);
+  const name = field(body?.name);
+  const email = field(body?.email);
+  const message = field(body?.message);
 
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+  if (!name || !email || !message) {
     return NextResponse.json({ error: "All fields are required." }, { status: 400 });
   }
 
   const html = `
-    <p><strong>Name:</strong> ${name}</p>
-    <p><strong>Email:</strong> ${email}</p>
+    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Message:</strong></p>
-    <p>${message.replace(/\n/g, "<br>")}</p>
+    <p>${escapeHtml(message).replace(/\r?\n/g, "<br>")}</p>
   `;
 
-  try {
-    await resend.emails.send({
-      from: "Dutch Craft Website <onboarding@resend.dev>",
-      to: "eli@twlakes.net",
-      subject: `Contact Form Message from ${name}`,
-      html,
-    });
+  const sent = await sendFormEmail({
+    replyTo: email,
+    subject: `Contact Form Message from ${name}`,
+    html,
+  });
 
-    return NextResponse.json({ success: true });
-  } catch (err) {
-    console.error("Resend error:", err);
-    return NextResponse.json({ error: "Failed to send message." }, { status: 500 });
-  }
+  return sent
+    ? NextResponse.json({ success: true })
+    : NextResponse.json({ error: "Failed to send message." }, { status: 500 });
 }

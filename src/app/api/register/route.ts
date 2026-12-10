@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import { escapeHtml, sendFormEmail } from "@/lib/email";
 
 export async function POST(request: NextRequest) {
-  const resend = new Resend(process.env.RESEND_API_KEY);
-  const body = await request.json();
+  const body = (await request.json().catch(() => null)) ?? {};
 
   const {
     fullName,
@@ -45,7 +44,7 @@ export async function POST(request: NextRequest) {
   const row = (label: string, value: string) =>
     `<tr>
       <th style="text-align:left;background:#f3f5f4;padding:8px 12px;white-space:nowrap;font-family:sans-serif;font-size:14px;">${label}</th>
-      <td style="padding:8px 12px;font-family:sans-serif;font-size:14px;">${value}</td>
+      <td style="padding:8px 12px;font-family:sans-serif;font-size:14px;">${escapeHtml(String(value))}</td>
     </tr>`;
 
   const html = `
@@ -66,24 +65,20 @@ export async function POST(request: NextRequest) {
           ${row("Dealership City", dealershipCity)}
           ${row("Dealership State", dealershipState)}
           ${row("Purchased With Foundation?", purchasedWithFoundation)}
-          ${dealershipFeedback?.trim() ? row("Dealership Feedback", dealershipFeedback) : ""}
+          ${String(dealershipFeedback ?? "").trim() ? row("Dealership Feedback", dealershipFeedback) : ""}
         </tbody>
       </table>
     </body>
     </html>
   `;
 
-  try {
-    await resend.emails.send({
-      from: "Dutch Craft Website <onboarding@resend.dev>",
-      to: "eli@twlakes.net",
-      subject: `Mattress Warranty Registration — ${fullName}`,
-      html,
-    });
+  const sent = await sendFormEmail({
+    replyTo: String(email).trim(),
+    subject: `Mattress Warranty Registration — ${fullName}`,
+    html,
+  });
 
-    return NextResponse.json({ success: true });
-  } catch (err) {
-    console.error("Resend error:", err);
-    return NextResponse.json({ error: "Failed to send registration" }, { status: 500 });
-  }
+  return sent
+    ? NextResponse.json({ success: true })
+    : NextResponse.json({ error: "Failed to send registration" }, { status: 500 });
 }
