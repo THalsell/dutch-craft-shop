@@ -701,9 +701,9 @@ export const MOCK_PRODUCTS: Product[] = [
     collectionHandle: "nightfall",
     collectionName: "Nightfall",
     shortDescription:
-      "The mattress from your mountain getaway, now available for your home. Copper-infused memory foam over an 8\" Quantum Edge pocket coil unit, in five feels and ready to ship.",
+      "The mattress from your resort getaway, now available for your home. Copper-infused memory foam over an 8\" Quantum Edge pocket coil unit, in five feels and ready to ship.",
     description:
-      "You may already know this mattress from a mountain cabin or vacation rental. Guests kept checking the label and asking where to buy one, so we're now offering it online, shipped straight to your door. The Wellington Copper pairs copper-infused memory foam with Dutch Craft's 8\" Quantum Edge 1057 pocket coil unit for responsive, edge-to-edge support. Each model is finished with a Leonardo quilted panel, gel-infused quilting foam, and a black channel-stitched border, and pairs with a matching Power Stack foundation. Choose from five feels — Firm, Luxury Firm, and Plush tight tops, or a Pillow Top and Ultra Pillow Top with a 6\" Euro gusset. 12-Year Warranty.",
+      "You may already know this mattress from a resort or vacation rental. Guests kept checking the label and asking where to buy one, so we're now offering it online, shipped straight to your door. The Wellington Copper pairs copper-infused memory foam with Dutch Craft's 8\" Quantum Edge 1057 pocket coil unit for responsive, edge-to-edge support. Each model is finished with a Leonardo quilted panel, gel-infused quilting foam, and a black channel-stitched border, and pairs with a matching Power Stack foundation. Choose from five feels — Firm, Luxury Firm, and Plush tight tops, or a Pillow Top and Ultra Pillow Top with a 6\" Euro gusset. 12-Year Warranty.",
     price: 1099,
     priceRange: { min: 1099, max: 2299 },
     images: [],
